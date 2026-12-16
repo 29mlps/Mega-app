@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega da Virada: Estudo Estatístico Histórico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 340px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .gold-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            box-shadow: 0 10px 30px -10px rgba(234, 179, 8, 0.15);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</head>
+<body class="antialiased pb-16">
+
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md text-white shadow-xl border-b border-amber-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">🎆</span>
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-amber-400">Mega da Virada — Especial</span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#regras" class="hover:text-amber-400 transition-colors">Regras Especiais</a>
+                    <a href="#evolucao" class="hover:text-amber-400 transition-colors">Prêmios Históricos</a>
+                    <a href="#dezenas" class="hover:text-amber-400 transition-colors">Dezenas da Virada</a>
+                    <a href="#ganhadores" class="hover:text-amber-400 transition-colors">Divisão do Prêmio</a>
+                    <a href="#boloes" class="hover:text-amber-400 transition-colors">Bolões vs Individuais</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-b from-slate-950 via-amber-950/40 to-slate-950 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-amber-500/20">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 mb-4">
+                Edições Oficiais de 31 de Dezembro (2009 a 2025/2026)
+            </div>
+            <h1 class="text-3xl sm:text-6xl font-extrabold tracking-tight mb-4">
+                Estatísticas & Segredos da <span class="gold-gradient-text">Mega da Virada</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-slate-300 text-sm sm:text-lg leading-relaxed">
+                O maior evento lotérico da América Latina. Analisamos todas as edições especiais do dia 31 de dezembro, o crescimento exponencial dos prêmios, as dezenas mais sorteadas no réveillon e o impacto da regra de não acúmulo.
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 max-w-5xl mx-auto">
+                <div class="gold-card p-4 rounded-xl">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Maior Prêmio Pago</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">R$ 700 Mi</p>
+                    <p class="text-xs text-slate-400 mt-1">Recorde Histórico</p>
+                </div>
+                <div class="gold-card p-4 rounded-xl">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Pago em Prêmios</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">R$ 5,8 B</p>
+                    <p class="text-xs text-slate-400 mt-1">Nas edições especiais</p>
+                </div>
+                <div class="gold-card p-4 rounded-xl">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Apostas Premiadas (Sena)</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-1">79</p>
+                    <p class="text-xs text-slate-400 mt-1">Ganhadores da faixa principal</p>
+                </div>
+                <div class="gold-card p-4 rounded-xl">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Arrecadação Recorde</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1">R$ 3,05 B</p>
+                    <p class="text-xs text-slate-400 mt-1">Em uma única edição</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12">
+
+        <section id="regras" class="scroll-mt-20">
+            <div class="gold-card rounded-2xl p-6 sm:p-8">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2 mb-4">
+                    <span>⚡</span> O Diferencial Crítico: A Regra do "Não Acúmulo"
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    A Mega da Virada diferencia-se dos concursos regulares por uma norma regulamentar decisiva: <strong>o prêmio da primeira faixa (6 acertos) não acumula</strong>. Se nenhuma aposta acertar todas as 6 dezenas, o valor total é repassado integralmente para os acertadores da Quina (5 acertos), e assim sucessivamente.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-amber-500/30">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Faixa 1 — Sena</span>
+                        <h3 class="text-lg font-bold text-white mt-1">62% do Prêmio Destinado</h3>
+                        <p class="text-xs text-slate-400 mt-2">Reservado aos apostadores que cravam as 6 dezenas sorteadas no réveillon.</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-amber-500/30">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Faixa 2 — Quina</span>
+                        <h3 class="text-lg font-bold text-white mt-1">19% do Prêmio Destinado</h3>
+                        <p class="text-xs text-slate-400 mt-2">Paga quantias milionárias aos acertadores de 5 números (recebe 100% se a Sena vacar).</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-amber-500/30">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Faixa 3 — Quadra</span>
+                        <h3 class="text-lg font-bold text-white mt-1">19% do Prêmio Destinado</h3>
+                        <p class="text-xs text-slate-400 mt-2">Garante prêmios de mil a milhares de reais a dezenas de milhares de bilhetes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="evolucao" class="scroll-mt-20">
+            <div class="gold-card rounded-2xl p-6 sm:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <span>📈</span> Escalada do Prêmio Principal da Mega da Virada (2009 - 2025)
+                    </h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base leading-relaxed">
+                        O prêmio da Mega da Virada cresceu mais de 380% desde a edição inaugural em 2009 (R$ 144,9 milhões) até atingir o marco de R$ 700 milhões.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="chartEvolucaoVirada"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="dezenas" class="scroll-mt-20">
+            <div class="gold-card rounded-2xl p-6 sm:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <span>🔥</span> As Dezenas Mais Sorteadas Exclusivamente na Mega da Virada
+                    </h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base leading-relaxed">
+                        Embora a probabilidade seja idêntica para todas as dezenas em cada sorteio isolado, na história da Mega da Virada a dezena <strong>10</strong> lidera isolada com 5 aparições no réveillon, seguida de perto por 05, 03, 20, 33 e 36 (com 4 aparições cada).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <div class="lg:col-span-2">
+                        <div class="chart-container">
+                            <canvas id="chartDezenasVirada"></canvas>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-amber-500/10 border border-amber-500/40 p-5 rounded-xl">
+                            <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Campeã de Réveillon</h3>
+                            <div class="flex items-baseline space-x-3 mt-2">
+                                <span class="text-5xl font-black text-amber-400">10</span>
+                                <span class="text-slate-200 font-semibold">5 vezes sorteada</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Presente nos sorteios de 2009, 2010, 2017, 2018 e 2022.</p>
+                        </div>
+
+                        <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Dezenas Que NUNCA Saíram na Virada</h3>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">07</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">08</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">19</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">21</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">28</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">39</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">44</span>
+                                <span class="px-2.5 py-1 bg-slate-800 text-rose-400 font-bold text-xs rounded border border-rose-500/30">55</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-3">8 dezenas permanecem virgens nos sorteios de 31 de dezembro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ganhadores" class="scroll-mt-20">
+            <div class="gold-card rounded-2xl p-6 sm:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <span>👥</span> Pulverização do Prêmio: Quantidade de Apostas Vencedoras
+                    </h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base leading-relaxed">
+                        Devido ao alto volume de apostas efetuadas no país inteiro, a Mega da Virada frequentemente divide o prêmio principal entre múltiplos bilhetes. O recorde de divisão ocorreu em 2017, quando 17 apostas dividiram a bolada de R$ 306,7 milhões.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="chartGanhadoresVirada"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="boloes" class="scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="gold-card rounded-2xl p-6 sm:p-8">
+                    <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+                        <span>🎟️</span> Bolões vs. Apostas Individuais
+                    </h2>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Aproximadamente 42% das apostas premiadas com a Sena na Mega da Virada foram fruto de **Bolões Oficiais da Caixa**, demonstrando o impacto de apostar com mais números (7 a 20 dezenas) ao dividir custos em grupos.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartBoloes"></canvas>
+                    </div>
+                </div>
+
+                <div class="gold-card rounded-2xl p-6 sm:p-8">
+                    <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+                        <span>📍</span> Top UFs Mais Sorteadas no Réveillon
+                    </h2>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Estado de São Paulo lidera o ranking acumulado da Mega da Virada com mais de 28 bilhetes contemplados na faixa principal desde 2009.
+                    </p>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex justify-between items-center p-3 bg-slate-900 rounded-lg border border-slate-700">
+                            <span class="font-bold text-amber-400">1º São Paulo (SP)</span>
+                            <span class="text-white font-extrabold">28 Bilhetes Premiados</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-900 rounded-lg border border-slate-700">
+                            <span class="font-bold text-slate-300">2º Bahia (BA)</span>
+                            <span class="text-white font-extrabold">9 Bilhetes Premiados</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-900 rounded-lg border border-slate-700">
+                            <span class="font-bold text-slate-300">3º Minas Gerais (MG)</span>
+                            <span class="text-white font-extrabold">8 Bilhetes Premiados</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-900 rounded-lg border border-slate-700">
+                            <span class="font-bold text-slate-300">4º Rio de Janeiro (RJ)</span>
+                            <span class="text-white font-extrabold">7 Bilhetes Premiados</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-900 rounded-lg border border-slate-700">
+                            <span class="font-bold text-slate-300">5º Paraná (PR)</span>
+                            <span class="text-white font-extrabold">6 Bilhetes Premiados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-16 bg-slate-950 text-slate-500 py-8 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>Fonte dos dados: Caixa Econômica Federal — Edições Especiais da Mega da Virada (2009–2025/2026).</p>
+            <p class="mt-2 text-slate-600">Desenvolvido como aplicativo interativo de análise estatística de loterias.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const tooltipConfig = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const ctxEvolucao = document.getElementById('chartEvolucaoVirada').getContext('2d');
+            new Chart(ctxEvolucao, {
+                type: 'line',
+                data: {
+                    labels: ['2009', '2011', '2013', '2015', '2017', '2019', '2021', '2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'Prêmio Principal (R$ Milhões)',
+                        data: [144.9, 177.6, 224.6, 246.5, 306.7, 304.2, 378.1, 541.9, 588.8, 635.8, 700.0],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#fbbf24'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: tooltipConfig.plugins,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(val) { return 'R$ ' + val + ' Mi'; }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxDezenas = document.getElementById('chartDezenasVirada').getContext('2d');
+            new Chart(ctxDezenas, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Dezena 10', '(5x sorteada)'],
+                        ['Dezena 05', '(4x sorteada)'],
+                        ['Dezena 03', '(4x sorteada)'],
+                        ['Dezena 20', '(4x sorteada)'],
+                        ['Dezena 33', '(4x sorteada)'],
+                        ['Dezena 36', '(4x sorteada)'],
+                        ['Dezena 58', '(4x sorteada)'],
+                        ['Dezena 04', '(3x sorteada)'],
+                        ['Dezena 11', '(3x sorteada)'],
+                        ['Dezena 51', '(3x sorteada)']
+                    ],
+                    datasets: [{
+                        label: 'Vezes Sorteada na Virada',
+                        data: [5, 4, 4, 4, 4, 4, 4, 3, 3, 3],
+                        backgroundColor: '#d97706',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: tooltipConfig.plugins,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            stepSize: 1
+                        }
+                    }
+                }
+            });
+
+            const ctxGanhadores = document.getElementById('chartGanhadoresVirada').getContext('2d');
+            new Chart(ctxGanhadores, {
+                type: 'bar',
+                data: {
+                    labels: ['2009', '2011', '2013', '2015', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'Quantidade de Ganhadores da Sena',
+                        data: [2, 5, 4, 6, 17, 5, 4, 2, 2, 5, 5, 8, 6],
+                        backgroundColor: '#10b981',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: tooltipConfig.plugins,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            stepSize: 2
+                        }
+                    }
+                }
+            });
+
+            const ctxBoloes = document.getElementById('chartBoloes').getContext('2d');
+            new Chart(ctxBoloes, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        ['Bolões Oficiais', 'da Caixa'],
+                        ['Apostas Individuais', '(Bilhete Único)']
+                    ],
+                    datasets: [{
+                        data: [42, 58],
+                        backgroundColor: ['#f59e0b', '#0284c7']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: tooltipConfig.plugins
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

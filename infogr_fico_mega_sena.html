@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega-Sena: Estudo Estatístico e Histórico (1996-2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 340px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</head>
+<body class="antialiased pb-16">
+
+    <nav class="sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b border-emerald-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">🎰</span>
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-emerald-400">Mega-Sena 30 Anos</span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#visao-geral" class="hover:text-emerald-400 transition-colors">Visão Geral</a>
+                    <a href="#frequencia" class="hover:text-emerald-400 transition-colors">Frequência</a>
+                    <a href="#padroes" class="hover:text-emerald-400 transition-colors">Padrões</a>
+                    <a href="#financas" class="hover:text-emerald-400 transition-colors">Economia</a>
+                    <a href="#geografia" class="hover:text-emerald-400 transition-colors">Ganhadores</a>
+                    <a href="#probabilidades" class="hover:text-emerald-400 transition-colors">Probabilidades</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white py-12 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-4">
+                Estudo Abrangente de Dados: 11/03/1996 a 01/12/2026
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+                Análise Histórica & Estatística da <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400">Mega-Sena</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-slate-300 text-sm sm:text-lg leading-relaxed">
+                Um raio-x detalhado de 3.093 concursos e 18.558 dezenas sorteadas. Descubra os números mais frequentes, comportamentos estatísticos do acaso e a evolução financeira das apostas no Brasil.
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 max-w-5xl mx-auto">
+                <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 shadow-md">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total de Sorteios</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">3.093</p>
+                    <p class="text-xs text-slate-400 mt-1">18.558 dezenas extraídas</p>
+                </div>
+                <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 shadow-md">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Arrecadação Total</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">R$ 115,2 B</p>
+                    <p class="text-xs text-slate-400 mt-1">Em 30 anos de história</p>
+                </div>
+                <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 shadow-md">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Prêmios Pagos</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-teal-300 mt-1">R$ 43,8 B</p>
+                    <p class="text-xs text-slate-400 mt-1">Distribuídos aos apostadores</p>
+                </div>
+                <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 shadow-md">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Repasses Sociais</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-indigo-300 mt-1">R$ 46,0 B</p>
+                    <p class="text-xs text-slate-400 mt-1">Esporte, saúde e segurança</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12">
+
+        <section id="visao-geral" class="scroll-mt-20">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>🏛️</span> Evolução Institucional e Formato dos Sorteios
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                        Desde o concurso inaugural em 11 de março de 1996 (com as dezenas 04 - 05 - 30 - 33 - 41 - 52), a Mega-Sena transformou-se no maior fenômeno de loteria da América Latina. O formato físico evoluiu de dois globos simultâneos para um único globo com 60 bolas acrílicas. A periodicidade também se expandiu de 1 sorteio semanal para 3 concursos regulares por semana (às terças, quintas e sábados).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-xl">
+                        <h3 class="font-bold text-emerald-900 text-sm uppercase tracking-wide">1996: O Início</h3>
+                        <p class="text-xs text-emerald-800 mt-1 leading-normal">
+                            Aposta simples custava R$ 1,00. Primeiro sorteio acumulou e a estimativa saltou para R$ 1,7 milhão no concurso seguinte.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                        <h3 class="font-bold text-amber-900 text-sm uppercase tracking-wide">2009: Mega da Virada</h3>
+                        <p class="text-xs text-amber-800 mt-1 leading-normal">
+                            Criação do concurso especial do final de ano que não acumula. Na edição de 2025, movimentou o recorde histórico de R$ 3,05 bilhões em apostas.
+                        </p>
+                    </div>
+                    <div class="bg-cyan-50 border-l-4 border-cyan-600 p-4 rounded-r-xl">
+                        <h3 class="font-bold text-cyan-900 text-sm uppercase tracking-wide">2026: 30 Anos de História</h3>
+                        <p class="text-xs text-cyan-800 mt-1 leading-normal">
+                            Concurso especial comemorativo de R$ 336 mi. Canais digitais representam mais de 45% do volume total de apostas efetuadas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="frequencia" class="scroll-mt-20">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>📊</span> Disparidade de Frequência: Extremos vs. Média Teórica
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                        Em um sorteio ideal e perfeitamente uniforme, a expectativa matemática para cada dezena após 3.093 concursos é de <strong>309,30 ocorrências</strong> (10% de probabilidade individual por sorteio). A dezena <strong>10</strong> é a mais sorteada da história (365 vezes), enquanto a <strong>26</strong> é a mais "fria" (250 vezes).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <div class="lg:col-span-2">
+                        <div class="chart-container">
+                            <canvas id="chartFrequencia"></canvas>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 text-white p-5 rounded-xl border border-slate-700 shadow-md">
+                            <h3 class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-2">Líder Absoluta (Top 1)</h3>
+                            <div class="flex items-baseline space-x-3">
+                                <span class="text-4xl font-extrabold text-amber-400">10</span>
+                                <span class="text-lg font-semibold text-slate-300">365 aparições</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">+18,0% acima da expectativa estatística teórica.</p>
+                        </div>
+
+                        <div class="bg-slate-900 text-white p-5 rounded-xl border border-slate-700 shadow-md">
+                            <h3 class="text-xs uppercase tracking-wider text-rose-400 font-bold mb-2">Lanterna Histórica (Bottom 1)</h3>
+                            <div class="flex items-baseline space-x-3">
+                                <span class="text-4xl font-extrabold text-rose-400">26</span>
+                                <span class="text-lg font-semibold text-slate-300">250 aparições</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">-19,1% abaixo da expectativa estatística teórica.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                            <p class="text-xs text-amber-900 font-medium">
+                                <strong>Nota Metodológica:</strong> Apesar dessa discrepância observada no acumulado histórico, todos os 60 números mantêm exatamente a mesma chance (1 em 60) a cada novo sorteio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="padroes" class="scroll-mt-20">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>🎲</span> Padrões Estruturais: Aderência ao Modelo Hipergeométrico
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                        Ao contrário da variação pontual de cada número, os agrupamentos de <strong>paridade (pares e ímpares)</strong> e a <strong>repetição de dezenas do concurso anterior</strong> seguem quase matematicamente a distribuição combinatória esperada.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-800 mb-2 text-center">Distribuição de Paridade (Pares vs Ímpares)</h3>
+                        <p class="text-xs text-slate-500 mb-4 text-center">As configurações equilibradas (3P/3I, 4P/2I e 2P/4I) dominam 79,18% dos sorteios.</p>
+                        <div class="chart-container">
+                            <canvas id="chartParidade"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-800 mb-2 text-center">Repetição de Dezenas do Sorteio Anterior</h3>
+                        <p class="text-xs text-slate-500 mb-4 text-center">Em 90,88% dos concursos, no máximo 1 dezena é repetida do sorteio imediatamente anterior.</p>
+                        <div class="chart-container">
+                            <canvas id="chartRepeticao"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+                        <span class="text-lg">🔲</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Moldura vs. Centro</h4>
+                        <p class="text-xs text-slate-600 mt-1">
+                            A proporção entre bordas (28 números) e miolo (32 números) registrou 46,42% de bolas na moldura (teórico: 46,67%).
+                        </p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                        <span class="text-lg">🔢</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Números Consecutivos</h4>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Em 42,09% dos concursos há pelo menos um par de dezenas consecutivas (ex: 51-52 ou 10-11).
+                        </p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                        <span class="text-lg">⏳</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Recorde de Atraso</h4>
+                        <p class="text-xs text-slate-600 mt-1">
+                            O maior hiato sem sair pertence à dezena <strong>42</strong>, que ficou <strong>108 concursos seguidos</strong> em jejum.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="financas" class="scroll-mt-20">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>📈</span> Evolução do Preço da Aposta Simples (1996 - 2026)
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                        Ao longo de três décadas, o bilhete de 6 dezenas foi reajustado para acompanhar a inflação e recompor os repasses sociais. Lançado a R$ 1,00 em 1996, o valor atingiu R$ 6,00.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="chartPreco"></canvas>
+                </div>
+
+                <div class="mt-8 bg-slate-900 text-white rounded-xl p-6">
+                    <h3 class="text-lg font-bold text-emerald-400 mb-4">Destinação Social da Arrecadação (~43,35%)</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+                        <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                            <p class="text-xs text-slate-400 uppercase">Seguridade Social</p>
+                            <p class="text-xl font-bold text-white mt-1">17,32%</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                            <p class="text-xs text-slate-400 uppercase">Esporte</p>
+                            <p class="text-xl font-bold text-amber-400 mt-1">7,05%</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                            <p class="text-xs text-slate-400 uppercase">Segurança Pública</p>
+                            <p class="text-xl font-bold text-teal-300 mt-1">6,80%</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                            <p class="text-xs text-slate-400 uppercase">Fundo Penitenciário</p>
+                            <p class="text-xl font-bold text-indigo-300 mt-1">3,00%</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                            <p class="text-xs text-slate-400 uppercase">Fundo da Cultura</p>
+                            <p class="text-xl font-bold text-rose-300 mt-1">2,91%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="geografia" class="scroll-mt-20">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>🗺️</span> Concentração Geográfica dos Ganhadores (Top 10 UFs)
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                        Nos 30 anos da modalidade, centenas de apostadores ganharam na faixa máxima. O ranking dos estados reflete a densidade populacional e o volume total de bilhetes registrados.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="chartGeografia"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="probabilidades" class="scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span>🏆</span> Top 5 Maiores Prêmios Regulares
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-emerald-50 rounded-xl border-l-4 border-emerald-600">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-800 uppercase">1º Lugar — Conc. 3.010 (Maio/2026)</span>
+                                    <h3 class="text-lg font-extrabold text-slate-900">R$ 336,34 Milhões</h3>
+                                </div>
+                                <span class="bg-emerald-200 text-emerald-900 text-xs px-2 py-1 rounded font-bold">Especial 30 Anos</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">2 apostas contempladas (Fortaleza/CE e Rio/RJ).</p>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 rounded-xl border-l-4 border-amber-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs font-bold text-amber-900 uppercase">2º Lugar — Conc. 3.077 (Out/2026)</span>
+                                    <h3 class="text-lg font-extrabold text-slate-900">R$ 324,90 Milhões</h3>
+                                </div>
+                                <span class="bg-amber-200 text-amber-900 text-xs px-2 py-1 rounded font-bold">17 Acúmulos</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">Maior prêmio pago a uma única aposta (Rondonópolis/MT).</p>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-slate-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-700 uppercase">3º Lugar — Conc. 2.525 (Out/2022)</span>
+                                    <h3 class="text-base font-bold text-slate-900">R$ 317,85 Milhões</h3>
+                                </div>
+                                <span class="text-xs text-slate-500">2 ganhadores</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-slate-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-700 uppercase">4º Lugar — Conc. 2.150 (Maio/2019)</span>
+                                    <h3 class="text-base font-bold text-slate-900">R$ 289,42 Milhões</h3>
+                                </div>
+                                <span class="text-xs text-slate-500">13 acúmulos</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-slate-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-700 uppercase">5º Lugar — Conc. 2.237 (Fev/2020)</span>
+                                    <h3 class="text-base font-bold text-slate-900">R$ 211,65 Milhões</h3>
+                                </div>
+                                <span class="text-xs text-slate-500">2 ganhadores</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span>🎯</span> Matriz de Probabilidades e Custo
+                    </h2>
+                    <p class="text-xs text-slate-600 mb-4">
+                        Apostar em mais números eleva proporcionalmente as chances de acerto e o custo do bilhete.
+                    </p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white">
+                                    <th class="p-2 rounded-tl-lg">Dezenas</th>
+                                    <th class="p-2">Equivalência</th>
+                                    <th class="p-2">Preço (R$)</th>
+                                    <th class="p-2 rounded-tr-lg">Probabilidade (1 em)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold text-emerald-700">6 números</td>
+                                    <td class="p-2.5 text-slate-600">1 aposta</td>
+                                    <td class="p-2.5 font-semibold">R$ 6,00</td>
+                                    <td class="p-2.5 text-slate-700 font-bold">50.063.860</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold text-emerald-700">7 números</td>
+                                    <td class="p-2.5 text-slate-600">7 apostas</td>
+                                    <td class="p-2.5 font-semibold">R$ 42,00</td>
+                                    <td class="p-2.5 text-slate-700 font-bold">7.151.980</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold text-emerald-700">8 números</td>
+                                    <td class="p-2.5 text-slate-600">28 apostas</td>
+                                    <td class="p-2.5 font-semibold">R$ 168,00</td>
+                                    <td class="p-2.5 text-slate-700 font-bold">1.787.995</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold text-emerald-700">10 números</td>
+                                    <td class="p-2.5 text-slate-600">210 apostas</td>
+                                    <td class="p-2.5 font-semibold">R$ 1.260,00</td>
+                                    <td class="p-2.5 text-slate-700 font-bold">238.399</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold text-emerald-700">15 números</td>
+                                    <td class="p-2.5 text-slate-600">5.005 apostas</td>
+                                    <td class="p-2.5 font-semibold">R$ 30.030,00</td>
+                                    <td class="p-2.5 text-slate-700 font-bold">10.003</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold text-emerald-700">20 números</td>
+                                    <td class="p-2.5 text-slate-600">38.760 apostas</td>
+                                    <td class="p-2.5 font-semibold">R$ 232.560,00</td>
+                                    <td class="p-2.5 text-slate-700 font-bold">1.292</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-16 bg-slate-900 text-slate-400 py-8 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>Fonte de dados: Caixa Econômica Federal & Séries Históricas dos Concursos 1 ao 3.093 (1996–2026).</p>
+            <p class="mt-2 text-slate-500">Desenvolvido como aplicação infográfica interativa.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const commonTooltipOptions = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const ctxFreq = document.getElementById('chartFrequencia').getContext('2d');
+            new Chart(ctxFreq, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Dezena 10', '(Mais sorteada)'],
+                        ['Dezena 53', '(2º lugar)'],
+                        ['Dezena 05', '(3º lugar)'],
+                        ['Dezena 37', '(4º lugar)'],
+                        ['Dezena 27', '(5º lugar)'],
+                        ['Média Teórica', 'Esperada'],
+                        ['Dezena 22', '(5º menos)'],
+                        ['Dezena 15', '(4º menos)'],
+                        ['Dezena 55', '(3º menos)'],
+                        ['Dezena 21', '(2º menos)'],
+                        ['Dezena 26', '(Menos sorteada)']
+                    ],
+                    datasets: [{
+                        label: 'Aparições Totais (1996-2026)',
+                        data: [365, 350, 337, 335, 334, 309.3, 280, 276, 265, 262, 250],
+                        backgroundColor: [
+                            '#059669', '#10b981', '#34d399', '#6ee7b7', '#a7f3d0',
+                            '#d97706',
+                            '#fca5a5', '#f87171', '#ef4444', '#dc2626', '#b91c1c'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonTooltipOptions.plugins,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 220,
+                            max: 380
+                        }
+                    }
+                }
+            });
+
+            const ctxPar = document.getElementById('chartParidade').getContext('2d');
+            new Chart(ctxPar, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        ['3 Pares e', '3 Ímpares'],
+                        ['4 Pares e', '2 Ímpares'],
+                        ['2 Pares e', '4 Ímpares'],
+                        ['5 Pares e', '1 Ímpar'],
+                        ['1 Par e', '5 Ímpares'],
+                        ['Outras', 'combinações']
+                    ],
+                    datasets: [{
+                        data: [30.84, 24.31, 24.02, 9.51, 8.79, 2.53],
+                        backgroundColor: ['#059669', '#0891b2', '#4f46e5', '#d97706', '#e11d48', '#64748b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonTooltipOptions.plugins
+                }
+            });
+
+            const ctxRep = document.getElementById('chartRepeticao').getContext('2d');
+            new Chart(ctxRep, {
+                type: 'pie',
+                data: {
+                    labels: [
+                        ['Nenhuma dezena', 'repetida (0)'],
+                        ['Uma dezena', 'repetida (1)'],
+                        ['Duas dezenas', 'repetidas (2)'],
+                        ['Três ou mais', 'repetidas (3+)']
+                    ],
+                    datasets: [{
+                        data: [51.94, 38.94, 8.25, 0.87],
+                        backgroundColor: ['#10b981', '#0284c7', '#f59e0b', '#ef4444']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonTooltipOptions.plugins
+                }
+            });
+
+            const ctxPreco = document.getElementById('chartPreco').getContext('2d');
+            new Chart(ctxPreco, {
+                type: 'line',
+                data: {
+                    labels: ['1996', '2003', '2008', '2009', '2014', '2015', '2019', '2023', '2025/2026'],
+                    datasets: [{
+                        label: 'Preço da Aposta Simples (R$)',
+                        data: [1.00, 1.50, 1.75, 2.00, 2.50, 3.50, 4.50, 5.00, 6.00],
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.15)',
+                        fill: true,
+                        stepped: true,
+                        tension: 0,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#d97706'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonTooltipOptions.plugins,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) { return 'R$ ' + value.toFixed(2); }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxGeo = document.getElementById('chartGeografia').getContext('2d');
+            new Chart(ctxGeo, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'São Paulo (SP)',
+                        'Rio de Janeiro (RJ)',
+                        'Minas Gerais (MG)',
+                        'Paraná (PR)',
+                        'Distrito Federal (DF)',
+                        'Rio Grande do Sul (RS)',
+                        'Bahia (BA)',
+                        'Goiás (GO)',
+                        'Santa Catarina (SC)',
+                        'Pernambuco (PE)'
+                    ],
+                    datasets: [{
+                        label: 'Bilhetes Premiados (> R$ 1 Mi)',
+                        data: [312, 156, 146, 112, 61, 60, 59, 54, 38, 36],
+                        backgroundColor: '#0891b2',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonTooltipOptions.plugins,
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
