@@ -1,4 +1,4 @@
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'mega-' + VERSION;
 const APP_FILES = [
   'index.html',
