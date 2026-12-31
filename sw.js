@@ -1,7 +1,8 @@
-const VERSION = 'v5';
+const VERSION = 'v8';
 const CACHE = 'mega-' + VERSION;
 const APP_FILES = [
   'index.html',
+  'ranking.html',
   'infogr_fico_mega_sena.html',
   'explorador_de_sorteios_mega_sena.html',
   'infogr_fico_mega_da_virada.html',
