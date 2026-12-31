@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estatísticas das dezenas</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<style>
+:root{--cor:#10b981}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:20px 14px 40px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f172a;color:#e2e8f0;font-variant-numeric:tabular-nums}
+body.virada{--cor:#f59e0b}
+a{color:#94a3b8;font-size:.9rem}
+h1{font-size:1.6rem;margin:14px 0 2px}
+h2{font-size:1.05rem;margin:28px 0 10px}
+p{color:#94a3b8;margin:4px 0;font-size:.88rem}
+button,input{font:inherit;color:inherit;cursor:pointer}
+.abas{display:grid;grid-template-columns:1fr 1fr;background:#1e293b;border-radius:12px;padding:4px;margin:16px 0}
+.abas button{border:0;background:none;padding:10px;border-radius:9px;font-weight:600}
+.abas [aria-pressed=true]{background:var(--cor);color:#0f172a}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#1e293b;margin:6px 0 10px;cursor:text}
+#volante{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+#volante button{aspect-ratio:1;border-radius:50%;border:1px solid #475569;background:none;padding:0;font-size:.82rem}
+#volante [aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#0f172a;font-weight:700}
+#ficha{background:#1e293b;border-top:4px solid var(--cor);border-radius:12px;padding:16px;margin-top:16px}
+#ficha h3{margin:0;font-size:1.3rem}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}
+dt{color:#94a3b8;font-size:.8rem}
+dd{margin:2px 0 0;font-size:1.15rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;color:#94a3b8;font-weight:500;font-size:.8rem}
+th,td{padding:8px 4px;border-bottom:1px solid #1e293b}
+td button{border:0;border-radius:50%;width:2.3em;height:2.3em;background:#e2e8f0;color:#0f172a;font-weight:700}
+.barra{width:35%}
+.barra i{display:block;height:8px;background:var(--cor);border-radius:4px}
+</style>
+</head>
+<body>
+<a href="index.html">Voltar ao início</a>
+<h1>Estatísticas das dezenas</h1>
+<p id="info"></p>
+<div class="abas"><button id="ms">Mega-Sena</button><button id="mv">Mega da Virada</button></div>
+<label for="num">Digite ou toque em um número de 1 a 60</label>
+<input id="num" type="number" min="1" max="60" inputmode="numeric" placeholder="Ex.: 10">
+<div id="volante"></div>
+<section id="ficha" aria-live="polite"></section>
+<h2>Ranking completo</h2>
+<table><thead><tr><th>Posição</th><th>Dezena</th><th class="barra"></th><th>Saídas</th><th>Média</th></tr></thead><tbody id="lista"></tbody></table>
+<script src="dados_mega_sena.js"></script>
+<script>
+// Mega da Virada: [ano, 6 dezenas]. Acrescente os próximos sorteios aqui.
+const VIRADA = [[2025,9,13,21,32,33,59],[2024,1,17,19,29,50,57],[2023,21,24,33,41,48,56],[2022,4,5,10,34,58,59],[2021,12,15,23,32,33,46],[2020,17,20,22,35,41,42],[2019,3,35,38,40,57,58],[2018,5,10,12,18,25,33],[2017,3,6,10,17,34,37],[2016,5,11,22,24,51,53],[2015,2,18,31,42,51,56],[2014,1,5,11,16,20,56],[2013,20,30,36,38,47,53],[2012,14,32,33,36,41,52],[2011,3,4,29,36,45,55],[2010,2,10,34,37,43,50],[2009,10,27,40,46,49,58]];
+// As duas listas ficam do sorteio mais antigo para o mais recente.
+const BASES = {
+  ms: window.MEGA_SENA_RAW.split('\n').map(l => l.split(' - ')).filter(p => p.length === 3)
+    .map(p => ({id: 'concurso ' + p[0].trim() + ' (' + p[1] + ')', n: p[2].trim().split(/\s+/).map(Number)}))
+    .sort((a, b) => parseInt(a.id.slice(9)) - parseInt(b.id.slice(9))),
+  mv: VIRADA.slice().sort((a, b) => a[0] - b[0]).map(v => ({id: 'Virada de ' + v[0], n: v.slice(1)}))
+};
+const $ = id => document.getElementById(id);
+const dois = n => String(n).padStart(2, '0');
+const um = x => x.toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+let base = 'ms', escolhido = 10;
+
+function estatistica(num) {
+  const s = BASES[base], pares = {};
+  let q = 0, ultimo = -1, maior = 0;
+  s.forEach((j, i) => {
+    if (!j.n.includes(num)) return;
+    q++;
+    maior = Math.max(maior, i - ultimo - 1);
+    ultimo = i;
+    j.n.forEach(o => { if (o !== num) pares[o] = (pares[o] || 0) + 1; });
+  });
+  const atraso = s.length - 1 - ultimo;
+  return {num, q, atraso, maior: Math.max(maior, atraso), ultimo: ultimo < 0 ? null : s[ultimo].id,
+    pares: Object.entries(pares).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 5)};
+}
+
+function mostrar() {
+  const total = BASES[base].length;
+  const rank = Array.from({length: 60}, (_, i) => estatistica(i + 1)).sort((a, b) => b.q - a.q || a.num - b.num);
+  const posicao = e => rank.findIndex(x => x.q === e.q) + 1;
+  const media = e => e.q ? '1 a cada ' + um(total / e.q) : 'nunca saiu';
+  const e = rank.find(x => x.num === escolhido);
+  const campo = (t, v) => '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>';
+  document.body.className = base === 'mv' ? 'virada' : '';
+  $('ms').setAttribute('aria-pressed', base === 'ms');
+  $('mv').setAttribute('aria-pressed', base === 'mv');
+  $('info').textContent = total + ' sorteios analisados, até ' + BASES[base][total - 1].id + '.';
+  $('volante').innerHTML = Array.from({length: 60}, (_, i) =>
+    `<button data-n="${i + 1}" aria-pressed="${i + 1 === escolhido}">${dois(i + 1)}</button>`).join('');
+  $('ficha').innerHTML = '<h3>Dezena ' + dois(escolhido) + '</h3><dl>' +
+    campo('Vezes sorteada', e.q) +
+    campo('Posição no ranking', posicao(e) + 'º') +
+    campo('Média', media(e)) +
+    campo('Presença nos sorteios', um(100 * e.q / total) + '%') +
+    campo('Sorteios sem sair agora', e.atraso) +
+    campo('Maior período sem sair', e.maior) +
+    '</dl><p>Última vez: ' + (e.ultimo || 'nunca saiu') + '</p>' +
+    (e.pares.length ? '<p>Saiu mais vezes junto com: ' + e.pares.map(p => dois(p[0]) + ' (' + p[1] + 'x)').join(', ') + '</p>' : '');
+  $('lista').innerHTML = rank.map(r =>
+    `<tr><td>${posicao(r)}º</td><td><button data-n="${r.num}" data-subir="1">${dois(r.num)}</button></td><td class="barra"><i style="width:${100 * r.q / rank[0].q}%"></i></td><td>${r.q}x</td><td>${media(r)}</td></tr>`).join('');
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.id === 'ms' || b.id === 'mv') base = b.id;
+  else { escolhido = Number(b.dataset.n); $('num').value = escolhido; }
+  mostrar();
+  if (b.dataset.subir) $('ficha').scrollIntoView();
+});
+$('num').addEventListener('input', ev => {
+  const n = Number(ev.target.value);
+  if (Number.isInteger(n) && n >= 1 && n <= 60) { escolhido = n; mostrar(); }
+});
+mostrar();
+</script>
+</body>
+</html>
